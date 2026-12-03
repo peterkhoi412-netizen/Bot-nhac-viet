@@ -149,7 +149,9 @@ const checkKTCData = async (bot, db, ctx = null, isForAI = false, requestedDateS
       if (parts.length >= 2) {
         const p1 = parseInt(parts[0], 10);
         const p2 = parseInt(parts[1], 10);
-        return (p1 === 9 && (p2 === 1 || p2 === 2)) || (p2 === 9 && (p1 === 1 || p1 === 2));
+        const isSeptHoliday = (p1 === 9 && (p2 === 1 || p2 === 2)) || (p2 === 9 && (p1 === 1 || p1 === 2));
+        const isNov24Holiday = (p1 === 11 && p2 === 24) || (p1 === 24 && p2 === 11);
+        return isSeptHoliday || isNov24Holiday;
       }
       return false;
     };
